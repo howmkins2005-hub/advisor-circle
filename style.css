@@ -134,12 +134,13 @@ footer>p{max-width:1000px;margin:0 auto}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
 .rules div{padding:16px 18px;border-radius:18px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.18)}.rules b{display:block}.rules span{color:var(--mute);font-size:14px}
 .talk h2{margin-top:.2em}
-#cusdis_thread{margin-top:14px;border-radius:16px;overflow:hidden;background:#f6f4fb;padding:8px}
+#echothread{margin-top:14px}
 .btn.sm{min-height:40px;padding:8px 16px;font-size:14px}
 .finder{padding:22px}
 .frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .frow label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
-.frow select{font:500 16px DM Sans,sans-serif;color:var(--ink);background:rgba(10,8,24,.7);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px}
+.frow input,.frow select{font:500 16px DM Sans,sans-serif;color:var(--ink);background:rgba(10,8,24,.7);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px}
+.calc .frow+.frow{margin-top:14px}.cout{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:20px 0 8px}.cout div{padding:16px;border-radius:18px;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.2)}.cout span{display:block;color:var(--mute);font-size:13px}.cout b{font:600 26px Fraunces,serif}
 .fcount{font-weight:700;margin:18px 0 6px}
 .fres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .pc{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-top:3px solid #f5c76b;display:flex;flex-direction:column}
