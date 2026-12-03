@@ -102,7 +102,7 @@ function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect
 addEventListener('resize',size);size();
 const ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
 cards.visible=false;
-function frame(now){requestAnimationFrame(frame);if(!visible||document.body.classList.contains('inapp')){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:dt;
+function frame(now){requestAnimationFrame(frame);if(!visible){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:dt;
   p+=(pt-p)*(reduce?1:Math.min(1,dt*4.5));mx+=(tmx-mx)*dt*2.5;my+=(tmy-my)*dt*2.5;
   const m=ss(.22,.78,p);
   U.uT.value=T;U.uA.value=0;U.uB.value=m;U.uBurst.value=0;
