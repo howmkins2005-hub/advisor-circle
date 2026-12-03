@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://howmkins2005-hub.github.io/advisor-circle/sitemap.xml
