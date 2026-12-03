@@ -1,4 +1,4 @@
-/* Advisor Circle: scroll-driven particle scene (crystal orb -> flying tarot cards -> constellation circle) */
+/* Advisor Circle: scroll-driven particle scene (crystal orb -> constellation circle), then stops */
 (function(){
 const AC=window.AC=window.AC||{};
 const cv=document.getElementById('gl');
@@ -101,19 +101,16 @@ addEventListener('pointermove',e=>{tmx=e.clientX/innerWidth-.5;tmy=e.clientY/inn
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?70:55;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 const ss=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
-function frame(now){requestAnimationFrame(frame);if(!visible)return;const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:dt;
+cards.visible=false;
+function frame(now){requestAnimationFrame(frame);if(!visible||document.body.classList.contains('inapp')){last=now;return}const dt=Math.min(.05,(now-last)/1000);last=now;T+=reduce?0:dt;
   p+=(pt-p)*(reduce?1:Math.min(1,dt*4.5));mx+=(tmx-mx)*dt*2.5;my+=(tmy-my)*dt*2.5;
-  const chap=p<.22?0:p<.62?1:p<.9?2:3;if(chap!==lastChap){burst=1;lastChap=chap;AC.onChapter&&AC.onChapter(chap)}burst*=Math.pow(.02,dt);
-  U.uT.value=T;U.uA.value=ss(.1,.3,p);U.uB.value=ss(.6,.82,p);U.uBurst.value=burst*.6;
-  const orbVis=1-ss(.12,.28,p);rings.children.forEach((l,i)=>{l.material.opacity=.3*orbVis;l.rotation.z=T*(.1+i*.05)*(i%2?-1:1)});
-  glow.material.opacity=.9*orbVis+.5*ss(.7,.9,p);glow.scale.setScalar(11+Math.sin(T*1.5)*.4);
-  lines.material.opacity=.22*ss(.75,.92,p);lines.rotation.z=T*.08;
-  // cards fly toward camera
-  const fly=ss(.18,.68,p)*(CARDN*4.2+6);
-  cards.children.forEach((m,i)=>{const u=m.userData;const z=u.z+fly-4;m.position.set(u.x+Math.sin(T*.6+i)*.08,u.y+Math.cos(T*.5+i)*.1,z);m.rotation.set(Math.sin(T*.4+i)*.06,u.ry+Math.sin(T*.3+i)*.08,u.rz);
-    const d=cam.position.z-z;m.material.opacity=(p>.14&&p<.72?1:0)*Math.min(1,Math.max(0,(30-d)/12))*Math.min(1,Math.max(0,(d-1.2)/2.5))});
+  const m=ss(.22,.78,p);
+  U.uT.value=T;U.uA.value=0;U.uB.value=m;U.uBurst.value=0;
+  const orbVis=1-ss(.2,.55,p);rings.children.forEach((l,i)=>{l.material.opacity=.3*orbVis;l.rotation.z=T*(.1+i*.05)*(i%2?-1:1)});
+  glow.material.opacity=.9*orbVis+.5*ss(.6,.9,p);glow.scale.setScalar(11+Math.sin(T*1.5)*.4);
+  lines.material.opacity=.22*ss(.6,.9,p);lines.rotation.z=T*.08;
   pts.rotation.y=mx*.3;pts.rotation.x=my*.2;
-  const off=(cam.aspect>1.1?-2.6:0)*(1-ss(.08,.26,p));cam.position.x=mx*1.2+off;cam.position.y=-my*.8+(cam.aspect<1?-1.2*(1-ss(.08,.26,p)):0);cam.position.z=9-ss(.75,1,p)*1.5;cam.lookAt(off,cam.aspect<1?-1.2*(1-ss(.08,.26,p)):0,-2);
+  const k=1-ss(.2,.7,p),off=(cam.aspect>1.1?-2.6:0)*k,oy=cam.aspect<1?-1.2*k:0;cam.position.x=mx*1.2+off;cam.position.y=-my*.8+oy;cam.position.z=9-ss(.6,1,p)*1.2;cam.lookAt(off,oy,-2);
   stars.rotation.y=T*.01;
   R.render(scene,cam)}
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;last=performance.now()});
