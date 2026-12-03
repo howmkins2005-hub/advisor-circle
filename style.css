@@ -121,4 +121,31 @@ footer{text-align:start;padding:40px max(4vw,16px)}
 .fcols{max-width:1000px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
 .fcols b{display:block;color:var(--ink);font:600 16px Fraunces,serif;margin-bottom:8px}.fcols a{display:block;color:var(--mute);text-decoration:none;padding:3px 0}.fcols a:hover{color:#fff}
 footer>p{max-width:1000px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:8px 0 26px}
+.stats div{padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.stats b{display:block;font:600 28px/1.1 Fraunces,serif;color:#fff}.stats span{color:var(--mute);font-size:14px}
+.teaser{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:24px 26px}
+.teaser b{display:block;font:600 22px Fraunces,serif;margin-bottom:4px}.teaser span{color:var(--mute)}
+.path{list-style:none;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.path li{counter-increment:s;position:relative;margin:0;padding:46px 16px 16px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:4px}
+.path li::before{content:counter(s);position:absolute;top:14px;inset-inline-start:16px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;color:#120b24;background:linear-gradient(135deg,#e9e2ff,#5eead4)}
+.path b{font-size:16px}.path span{color:var(--mute);font-size:14px;flex:1}.path a{font-size:14px;font-weight:700}
+.chips span{padding:9px 16px;border-radius:99px;font-size:15px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,255,255,.16);color:#ddd6f0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
+.rules div{padding:16px 18px;border-radius:18px;background:rgba(94,234,212,.06);border:1px solid rgba(94,234,212,.18)}.rules b{display:block}.rules span{color:var(--mute);font-size:14px}
+.talk h2{margin-top:.2em}
+#cusdis_thread{margin-top:14px;border-radius:16px;overflow:hidden;background:#f6f4fb;padding:8px}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:14px}
+.finder{padding:22px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.frow label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
+.frow select{font:500 16px DM Sans,sans-serif;color:var(--ink);background:rgba(10,8,24,.7);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;min-height:48px}
+.fcount{font-weight:700;margin:18px 0 6px}
+.fres{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.pc{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-top:3px solid #f5c76b;display:flex;flex-direction:column}
+.pc.yes{border-top-color:#4ade80}.pc.no{border-top-color:#f87171;opacity:.75}
+.pc header{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:wrap}.pc header b{font:600 19px Fraunces,serif}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(245,199,107,.15);color:#f5c76b}.chip.yes{background:rgba(74,222,128,.14);color:#86efac}.chip.no{background:rgba(248,113,113,.14);color:#fca5a5}
+.pc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0;font-size:14px;flex:1}.pc dt{color:var(--mute)}.pc dd{margin:0}
+.pc .note{font-size:13px;color:#f5c76b;margin:0 0 10px}.pa{display:flex;gap:8px;flex-wrap:wrap}
 html[lang=ur] body{font-family:'Noto Naskh Arabic',DM Sans,serif;line-height:1.95}html[lang=ur] h1,html[lang=ur] h2,html[lang=ur] h3{font-family:'Noto Naskh Arabic',serif;line-height:1.5;letter-spacing:0}html[lang=hi] body{font-family:'Noto Sans Devanagari',DM Sans,sans-serif}html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{font-family:'Noto Sans Devanagari',sans-serif;line-height:1.35;letter-spacing:0}
